@@ -1,0 +1,87 @@
+<html>
+<head>
+    <title>iisnode logs</title>
+    <style type="text/css">
+        body
+        {
+            font-family: "Trebuchet MS" , Arial, Helvetica, sans-serif;
+        }
+        table
+        {
+            border-collapse: collapse;
+        }
+        td, th
+        {
+            border: 1px solid lightgray;
+            padding: 3px 7px 2px 7px;
+        }
+        th
+        {
+            text-align: left;
+            padding-top: 5px;
+            padding-bottom: 4px;
+            background-color: Gray;
+            color: #ffffff;
+        }
+        td.stderr
+        {
+            color: Red;
+        }
+    </style>
+</head>
+<body>
+    <table id="logFilesTable">
+        <tr>
+            <th>
+                Computer name
+            </th>
+            <th>
+                PID
+            </th>
+            <th>
+                Type
+            </th>
+            <th>
+                Created
+            </th>
+            <th>
+                Link
+            </th>
+        </tr>
+    </table>
+    <p id="lastUpdated"></p>
+    <script type="text/javascript">
+
+        // this is replaced with actual data at runtime by code in interceptor.js
+        var logFiles = [{"file":"DESKTOP-LDGEUPT-10520-stdout-1758165235398.txt","computername":"DESKTOP-LDGEUPT","pid":10520,"type":"stdout","created":1758165235398},{"file":"DESKTOP-LDGEUPT-11000-stdout-1758185467342.txt","computername":"DESKTOP-LDGEUPT","pid":11000,"type":"stdout","created":1758185467342},{"file":"DESKTOP-LDGEUPT-12020-stdout-1757492887620.txt","computername":"DESKTOP-LDGEUPT","pid":12020,"type":"stdout","created":1757492887620},{"file":"DESKTOP-LDGEUPT-15280-stdout-1758162313069.txt","computername":"DESKTOP-LDGEUPT","pid":15280,"type":"stdout","created":1758162313069},{"file":"DESKTOP-LDGEUPT-15760-stderr-1757550578814.txt","computername":"DESKTOP-LDGEUPT","pid":15760,"type":"stderr","created":1757550578814},{"file":"DESKTOP-LDGEUPT-15760-stdout-1757550578814.txt","computername":"DESKTOP-LDGEUPT","pid":15760,"type":"stdout","created":1757550578814},{"file":"DESKTOP-LDGEUPT-16204-stderr-1757553110901.txt","computername":"DESKTOP-LDGEUPT","pid":16204,"type":"stderr","created":1757553110901},{"file":"DESKTOP-LDGEUPT-16204-stdout-1757553110900.txt","computername":"DESKTOP-LDGEUPT","pid":16204,"type":"stdout","created":1757553110900},{"file":"DESKTOP-LDGEUPT-16444-stdout-1757511702306.txt","computername":"DESKTOP-LDGEUPT","pid":16444,"type":"stdout","created":1757511702306},{"file":"DESKTOP-LDGEUPT-18016-stdout-1758156224803.txt","computername":"DESKTOP-LDGEUPT","pid":18016,"type":"stdout","created":1758156224803},{"file":"DESKTOP-LDGEUPT-19088-stdout-1757559454669.txt","computername":"DESKTOP-LDGEUPT","pid":19088,"type":"stdout","created":1757559454669},{"file":"DESKTOP-LDGEUPT-19220-stdout-1758182725779.txt","computername":"DESKTOP-LDGEUPT","pid":19220,"type":"stdout","created":1758182725779},{"file":"DESKTOP-LDGEUPT-19808-stderr-1757576934490.txt","computername":"DESKTOP-LDGEUPT","pid":19808,"type":"stderr","created":1757576934490},{"file":"DESKTOP-LDGEUPT-19808-stdout-1757576934489.txt","computername":"DESKTOP-LDGEUPT","pid":19808,"type":"stdout","created":1757576934489},{"file":"DESKTOP-LDGEUPT-20024-stdout-1758767469083.txt","computername":"DESKTOP-LDGEUPT","pid":20024,"type":"stdout","created":1758767469083},{"file":"DESKTOP-LDGEUPT-21312-stdout-1758177533572.txt","computername":"DESKTOP-LDGEUPT","pid":21312,"type":"stdout","created":1758177533572},{"file":"DESKTOP-LDGEUPT-9748-stdout-1758189013760.txt","computername":"DESKTOP-LDGEUPT","pid":9748,"type":"stdout","created":1758189013760}];
+        var lastUpdated = 1758767469336;
+        var date = new Date();
+
+        date.setTime(lastUpdated);
+        document.getElementById('lastUpdated').innerHTML = 'Index was last updated ' + date;
+
+        logFiles.sort(function (a, b) {
+            return b.created - a.created;
+        });
+
+        var logFilesTable = document.getElementById("logFilesTable");
+        for (var i = 0; i < logFiles.length; i++) {
+            var logFile = logFiles[i];
+            date.setTime(logFile.created);
+            var row = logFilesTable.insertRow(-1);
+            var computerNameCell = row.insertCell(0);
+            var pidCell = row.insertCell(1);
+            var typeCell = row.insertCell(2);
+            var dateCell = row.insertCell(3);
+            var logCell = row.insertCell(4);
+            computerNameCell.innerHTML = logFile.computername;
+            pidCell.innerHTML = logFile.pid.toString();
+            typeCell.innerHTML = logFile.type;
+            typeCell.setAttribute('class', logFile.type);
+            dateCell.innerHTML = date.toString();
+            logCell.innerHTML = '<a href="' + logFile.file + '">log</a>';
+        };
+
+    </script>
+</body>
+</html>

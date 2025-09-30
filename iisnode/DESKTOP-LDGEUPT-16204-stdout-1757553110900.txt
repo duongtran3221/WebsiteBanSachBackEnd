@@ -1,0 +1,2 @@
+Server đang chạy trên port \\.\pipe\68274534-cd13-4caa-af4e-8ec7671afb18
+Connect thành công
